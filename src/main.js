@@ -1,4 +1,27 @@
-import { createApp } from 'vue'
-import App from './App.vue'
+import { createApp } from "vue"
+import router from "./router"
+import axios from "axios"
+import VueAxios from "vue-axios"
 
-createApp(App).mount('#app')
+import PrimeVue from "primevue/config"
+import Aura from "@primevue/themes/aura"
+import 'primeflex/primeflex.css'
+
+import Dialog from "primevue/dialog"
+import Button from "primevue/button"
+import InputText from "primevue/inputtext"
+import Password from "primevue/password"
+
+import App from "./App.vue"
+
+const app = createApp(App)
+app.component("InputText", InputText)
+app.component("PassWord", Password)
+app.component("DialogModal", Dialog)
+app.component("ButtonPrime", Button)
+
+app.use(router)
+app.use(VueAxios, axios)
+app.use(PrimeVue, { theme: { preset: Aura } })
+
+app.mount("#app")
